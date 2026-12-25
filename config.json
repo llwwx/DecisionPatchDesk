@@ -1,0 +1,20 @@
+{
+  "type": "select",
+  "label": "Merge preview",
+  "options": [
+    [
+      "selected",
+      "Selected edits"
+    ],
+    [
+      "all",
+      "All proposed"
+    ],
+    [
+      "original",
+      "Original"
+    ]
+  ],
+  "default": "selected",
+  "alternate": "all"
+}

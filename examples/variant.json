@@ -1,0 +1,1 @@
+{"before": "Keep A\nRemove B\nKeep C", "after": "Keep A\nKeep C\nAdd D", "accepted": [1]}

@@ -1,0 +1,1 @@
+{"before": "Goal: reproduce experiment\nProtocol: seed 1\nDataset: v1\nReport results.", "after": "Goal: reproduce experiment\nProtocol: seeds 1,2,3\nDataset: v1\nReport metrics and CIs.\nSave raw predictions.", "accepted": [0]}
