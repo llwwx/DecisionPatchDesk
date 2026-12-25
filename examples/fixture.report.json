@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "summary": {
+    "changes": 2,
+    "accepted": 1,
+    "inserted": 3,
+    "removed": 2
+  },
+  "details": {
+    "hunks": [
+      {
+        "id": 0,
+        "before": [
+          "Protocol: seed 1"
+        ],
+        "after": [
+          "Protocol: seeds 1,2,3"
+        ]
+      },
+      {
+        "id": 1,
+        "before": [
+          "Report results."
+        ],
+        "after": [
+          "Report metrics and CIs.",
+          "Save raw predictions."
+        ]
+      }
+    ],
+    "chosen": [
+      0
+    ],
+    "merged": "Goal: reproduce experiment\nProtocol: seeds 1,2,3\nDataset: v1\nReport results."
+  },
+  "artifact": {
+    "name": "merged.txt",
+    "type": "text/plain",
+    "content": "Goal: reproduce experiment\nProtocol: seeds 1,2,3\nDataset: v1\nReport results."
+  }
+}
