@@ -1,0 +1,39 @@
+{
+  "mode": "selected",
+  "accepted": 1,
+  "declined": 1,
+  "decisions": [
+    {
+      "id": 0,
+      "accepted": true,
+      "before": {
+        "start": 2,
+        "lines": 1
+      },
+      "after": {
+        "start": 2,
+        "lines": 1
+      },
+      "output": {
+        "start": 2,
+        "lines": 1
+      }
+    },
+    {
+      "id": 1,
+      "accepted": false,
+      "before": {
+        "start": 4,
+        "lines": 1
+      },
+      "after": {
+        "start": 4,
+        "lines": 2
+      },
+      "output": {
+        "start": 4,
+        "lines": 1
+      }
+    }
+  ]
+}

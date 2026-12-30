@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="DecisionPatchDesk · 只采纳需要的修改，保留其余原文。" width="960">
+<img src="assets/banner.zh-CN.svg" alt="DecisionPatchDesk · 只采纳需要的修改，保留其余原文。" width="730">
 
 **只采纳需要的修改，保留其余原文。**
 
@@ -11,6 +11,12 @@
 [使用场景](#使用场景) · [快速开始](#快速开始) · [计算方法](#计算方法) · [输入与输出](#输入与输出) · [适用边界](#适用边界) · [开发验证](#开发验证) · [许可](#许可)
 
 </div>
+
+**1 分钟上手** · [下载并解压](https://github.com/llwwx/DecisionPatchDesk/archive/refs/heads/main.zip)，双击 [index.html](index.html)，选择 **Example A**。全程在浏览器本地运行。
+
+审阅实验方案的两处变更。示例 A 只接受新的种子列表，记录显示 **采纳 1 处，保留原文 1 处**。第二处对应输出第 4 行，勾选后会输出两行。
+
+每版最多 400 行，比较前统一为 LF。决策记录不含原文。 [查看输入](examples/fixture.json) · [核对结果](examples/decisions.json)
 
 ## 使用场景
 
@@ -26,11 +32,23 @@
 
 1. [下载并解压 ZIP](https://github.com/llwwx/DecisionPatchDesk/archive/refs/heads/main.zip)，在解压目录内双击 [index.html](index.html)。页面可独立离线运行，无需安装 Node.js、注册账号或启动服务器。
 2. 在 **Example A** 中对比 **All proposed** 与 **Selected edits**，仅勾选 **Accept edit 1** 并下载 `merged.txt`。粘贴两版新文本后点 **Compare revisions**，旧选择会清空。
-3. 用 **Open local JSON** 载入本地 JSON，也可直接修改输入框。点击 **Analyze**，再用 **Download report** 保存 `report.json`。有可导出的结果时，点击 **Download artifact** 另存 `merged.txt`。
+3. 用 **Open local JSON** 载入本地 JSON，也可展开 **Advanced JSON input** 修改输入。点击 **Analyze**，再用 **Download report** 保存 `report.json`。有可导出的结果时，点击 **Download artifact** 另存 `merged.txt`。
 
 [示例 A](examples/fixture.json) · [示例 B](examples/variant.json) · [浏览器截图](assets/demo.png)
 
 <img src="assets/demo.zh-CN.svg" alt="Node.js · fixture.json · 已采纳的修改 · 示例 A" width="960">
+
+### 编辑决策记录
+
+在 **Example A** 下点击 **Save decisions.json**，即可单独下载[示例明细](examples/decisions.json)。**Download report** 仍导出原版 v1 报告。
+
+决策记录跟随当前预览，包括 **All proposed** 和 **Original**。`id` 与 `accepted` 一样从 0 开始。`before`、`after` 和 `output` 的 `start` 从第 1 行起计，`lines` 为行数，零行表示该位置前的间隙。单独下载的记录省略两版原文，完整报告和合并文件仍含文本。
+
+用 Node.js 22 或更高版本在仓库根目录调用 `decisionLog`，核对示例 A 的 `declined`，预期输出 `1`。
+
+```sh
+node -p "require('./core.cjs').decisionLog(require('./examples/fixture.json')).declined"
+```
 
 ## 计算方法
 

@@ -46,7 +46,7 @@ function table(headers, rows, heat = null) {
   );
 }
 
-function analyze(d, mode = "selected") {
+function compare(d, mode = "selected") {
   need(
     typeof d.before === "string" &&
       typeof d.after === "string" &&
@@ -92,7 +92,7 @@ function analyze(d, mode = "selected") {
   }
   flush();
   need(
-    d.accepted.every((k) => int(k, 0, hunks.length - 1)) &&
+    Array.from(d.accepted).every((k) => int(k, 0, hunks.length - 1)) &&
       new Set(d.accepted).size === d.accepted.length,
     "Invalid hunk selection",
   );
@@ -100,7 +100,7 @@ function analyze(d, mode = "selected") {
   const merged = parts
     .flatMap((p) => (own(p, "same") ? [p.same] : chosen.includes(p.id) ? p.after : p.before))
     .join("\n");
-  return result(
+  const report = result(
     {
       changes: hunks.length,
       accepted: chosen.length,
@@ -110,6 +110,10 @@ function analyze(d, mode = "selected") {
     { hunks, chosen, merged },
     { name: "merged.txt", type: "text/plain", content: merged },
   );
+  return { report, parts };
+}
+function analyze(d, mode) {
+  return compare(d, mode).report;
 }
 function render(r) {
   return (
@@ -135,4 +139,69 @@ function render(r) {
   );
 }
 
-if (typeof module !== "undefined") module.exports = { analyze, render };
+// Walk the original alignment. Searching for text would misplace repeated lines.
+function decisionLog(d, mode = "selected") {
+  return logParts(compare(d, mode), mode);
+}
+function logParts({ report, parts }, mode) {
+  let before = 1,
+    after = 1,
+    merged = 1;
+  const decisions = [];
+  for (const part of parts) {
+    if (own(part, "same")) {
+      before++;
+      after++;
+      merged++;
+      continue;
+    }
+    const take = report.details.chosen.includes(part.id);
+    const removed = part.before.length,
+      added = part.after.length;
+    const kept = take ? added : removed;
+    decisions.push({
+      id: part.id,
+      accepted: take,
+      before: { start: before, lines: removed },
+      after: { start: after, lines: added },
+      output: { start: merged, lines: kept },
+    });
+    before += removed;
+    after += added;
+    merged += kept;
+  }
+  return {
+    mode,
+    accepted: report.summary.accepted,
+    declined: decisions.length - report.summary.accepted,
+    decisions,
+  };
+}
+function renderLog(x) {
+  if (!x.decisions.length) return "<p>Identical revisions after newline normalization.</p>";
+  const range = ({ start, lines }) =>
+    lines === 0
+      ? "Gap at " + start
+      : lines === 1
+        ? String(start)
+        : start + "–" + (start + lines - 1);
+  return (
+    '<div class="insight"><strong>' +
+    x.accepted +
+    "</strong> accepted · " +
+    x.declined +
+    ' kept original<span class="accent">No source text in log</span></div>' +
+    table(
+      ["Edit", "Decision", "Original", "Proposed", "Output"],
+      x.decisions.map((row) => [
+        row.id + 1,
+        row.accepted ? "Accept" : "Keep",
+        range(row.before),
+        range(row.after),
+        range(row.output),
+      ]),
+    )
+  );
+}
+
+if (typeof module !== "undefined") module.exports = { analyze, render, decisionLog, renderLog };

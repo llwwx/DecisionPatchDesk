@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="DecisionPatchDesk · Keep one edit without taking the whole rewrite." width="960">
+<img src="assets/banner.svg" alt="DecisionPatchDesk · Keep one edit without taking the whole rewrite." width="730">
 
 **Keep one edit without taking the whole rewrite.**
 
@@ -11,6 +11,12 @@
 [Why it helps](#why-it-helps) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Input and output](#input-and-output) · [Limits](#limits) · [Development](#development) · [License](#license)
 
 </div>
+
+**One-minute demo** · [Download and extract the ZIP](https://github.com/llwwx/DecisionPatchDesk/archive/refs/heads/main.zip), open [index.html](index.html) and select **Example A**. The page runs locally in your browser.
+
+Review two edits to an experiment protocol. Example A accepts only the new seed list. The log shows **1 accepted, 1 kept** and locates the second decision on output line 4. Tick that edit to preview two output lines instead.
+
+Line matching uses LF-normalized text and a 400-line limit per revision. The log omits source text. [See the input](examples/fixture.json) · [Check the result](examples/decisions.json)
 
 ## Why it helps
 
@@ -26,11 +32,23 @@ A proposed experiment plan expands the seed list and changes the reporting polic
 
 1. [Download and extract the ZIP](https://github.com/llwwx/DecisionPatchDesk/archive/refs/heads/main.zip). Open [index.html](index.html) **from the extracted folder**. The single page runs offline without Node.js, an account or a server.
 2. In **Example A**, compare **All proposed** with **Selected edits**. Keep only **Accept edit 1** and download `merged.txt`. For fresh text, paste both revisions and click **Compare revisions** to clear the old selection.
-3. Use **Open local JSON** or edit the JSON directly, then click **Analyze**. **Download report** saves `report.json`. **Download artifact** saves `merged.txt` when available.
+3. Use **Open local JSON** or expand **Advanced JSON input** and edit the JSON, then click **Analyze**. **Download report** saves `report.json`. **Download artifact** saves `merged.txt` when available.
 
 [Example A](examples/fixture.json) · [Example B](examples/variant.json) · [Browser screenshot](assets/demo.png)
 
 <img src="assets/demo.svg" alt="Node.js · fixture.json · Accepted changes · Example A" width="960">
+
+### Review record
+
+On **Example A**, click **Save decisions.json** for the [separate diagnostic file](examples/decisions.json). **Download report** still exports the original v1 report.
+
+The decision file follows the active preview, including **All proposed** and **Original**. `id` is zero-based like `accepted`. For `before`, `after` and `output`, `start` is one-based and `lines` is the span length. Zero lines identify a gap before that position. This separate download omits both revisions. The full report and merged file still include text.
+
+From the project root with Node.js 22 or newer, check `declined` for Example A using `decisionLog`. Expected output is `1`.
+
+```sh
+node -p "require('./core.cjs').decisionLog(require('./examples/fixture.json')).declined"
+```
 
 ## How it works
 
