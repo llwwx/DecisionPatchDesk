@@ -1,22 +1,26 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="DecisionPatchDesk · Keep one edit without taking the whole rewrite." width="730">
-
-**Keep one edit without taking the whole rewrite.**
-
-<img src="assets/badges.svg" alt="Node.js 22+ · 0BSD">
+<img src="assets/banner.svg" width="100%" alt="DecisionPatchDesk · A careful edit, one change at a time.">
 
 **English** · [简体中文](README.zh-CN.md) · [Download ZIP](https://github.com/llwwx/DecisionPatchDesk/archive/refs/heads/main.zip) · [CI](https://github.com/llwwx/DecisionPatchDesk/actions/workflows/ci.yml) · [Issues](https://github.com/llwwx/DecisionPatchDesk/issues)
+
+**Review two text revisions line by line. Accept individual edits, then export the merged text and a decision log.**
+
+</div>
+
+> **One-minute demo** · [Download and extract the ZIP](https://github.com/llwwx/DecisionPatchDesk/archive/refs/heads/main.zip), open [index.html](index.html) and select **Example A · Protocol**. Everything runs offline.
+>
+> Review two edits to an experiment protocol. Example A accepts only the new seed list. The log shows **1 accepted, 1 kept** and locates the second decision on output line 4. Tick that edit to preview two output lines instead.
+
+Line matching uses LF-normalized text and a 400-line limit per revision. The log omits source text. [See the input](examples/fixture.json) · [Check the result](examples/decisions.json)
+
+<a href="assets/demo.png"><img src="assets/demo.png" alt="Review a seed change without accepting the second proposal." width="100%"></a>
+
+<div align="center">
 
 [Why it helps](#why-it-helps) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Input and output](#input-and-output) · [Limits](#limits) · [Development](#development) · [License](#license)
 
 </div>
-
-**One-minute demo** · [Download and extract the ZIP](https://github.com/llwwx/DecisionPatchDesk/archive/refs/heads/main.zip), open [index.html](index.html) and select **Example A**. The page runs locally in your browser.
-
-Review two edits to an experiment protocol. Example A accepts only the new seed list. The log shows **1 accepted, 1 kept** and locates the second decision on output line 4. Tick that edit to preview two output lines instead.
-
-Line matching uses LF-normalized text and a 400-line limit per revision. The log omits source text. [See the input](examples/fixture.json) · [Check the result](examples/decisions.json)
 
 ## Why it helps
 
@@ -32,7 +36,9 @@ A proposed experiment plan expands the seed list and changes the reporting polic
 
 1. [Download and extract the ZIP](https://github.com/llwwx/DecisionPatchDesk/archive/refs/heads/main.zip). Open [index.html](index.html) **from the extracted folder**. The single page runs offline without Node.js, an account or a server.
 2. In **Example A**, compare **All proposed** with **Selected edits**. Keep only **Accept edit 1** and download `merged.txt`. For fresh text, paste both revisions and click **Compare revisions** to clear the old selection.
-3. Use **Open local JSON** or expand **Advanced JSON input** and edit the JSON, then click **Analyze**. **Download report** saves `report.json`. **Download artifact** saves `merged.txt` when available.
+3. Use **Open JSON** or expand **Advanced JSON input** and edit the JSON, then click **Analyze**. **Download report** saves `report.json`. **Export text** saves `merged.txt` when available.
+
+**Reading the view** · Change one decision at a time. Use Tab and Space on an edit to compare the merged text without losing your place.
 
 [Example A](examples/fixture.json) · [Example B](examples/variant.json) · [Browser screenshot](assets/demo.png)
 
@@ -103,6 +109,8 @@ CRLF becomes LF. This is a two-text, line-level comparison. Review the combined 
 The examples are synthetic. Files opened in the browser are limited to 3,000,000 bytes. Data stays in the tab until you save a report. Reports may contain your input values. Use distinct JSON keys and finite numbers. The editor uses JavaScript `JSON.parse` and duplicate keys keep the last value.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Node.js 22+ · 0BSD">
 
 [CI](.github/workflows/ci.yml) covers Node.js 22 and 24 on Linux, Windows and macOS. No packages are required.
 

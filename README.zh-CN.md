@@ -1,22 +1,26 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="DecisionPatchDesk · 只采纳需要的修改，保留其余原文。" width="730">
-
-**只采纳需要的修改，保留其余原文。**
-
-<img src="assets/badges.zh-CN.svg" alt="Node.js 22+ · 0BSD">
+<img src="assets/banner.zh-CN.svg" width="100%" alt="DecisionPatchDesk · 逐段取舍，保留你的原意。">
 
 [English](README.md) · **简体中文** · [下载 ZIP](https://github.com/llwwx/DecisionPatchDesk/archive/refs/heads/main.zip) · [CI](https://github.com/llwwx/DecisionPatchDesk/actions/workflows/ci.yml) · [反馈问题](https://github.com/llwwx/DecisionPatchDesk/issues)
+
+**逐段取舍两个文本版本的改动，导出合并稿与不含正文的审阅记录。**
+
+</div>
+
+> **1 分钟上手** · [下载并解压](https://github.com/llwwx/DecisionPatchDesk/archive/refs/heads/main.zip)，双击 [index.html](index.html)，选择 **Example A · Protocol**。全程离线。
+>
+> 审阅实验方案的两处变更。示例 A 只接受新的种子列表，记录显示 **采纳 1 处，保留原文 1 处**。第二处对应输出第 4 行，勾选后会输出两行。
+
+每版最多 400 行，比较前统一为 LF。决策记录不含原文。 [查看输入](examples/fixture.json) · [核对结果](examples/decisions.json)
+
+<a href="assets/demo.png"><img src="assets/demo.png" alt="保留第一处关于种子的改动，不采纳第二处建议。" width="100%"></a>
+
+<div align="center">
 
 [使用场景](#使用场景) · [快速开始](#快速开始) · [计算方法](#计算方法) · [输入与输出](#输入与输出) · [适用边界](#适用边界) · [开发验证](#开发验证) · [许可](#许可)
 
 </div>
-
-**1 分钟上手** · [下载并解压](https://github.com/llwwx/DecisionPatchDesk/archive/refs/heads/main.zip)，双击 [index.html](index.html)，选择 **Example A**。全程在浏览器本地运行。
-
-审阅实验方案的两处变更。示例 A 只接受新的种子列表，记录显示 **采纳 1 处，保留原文 1 处**。第二处对应输出第 4 行，勾选后会输出两行。
-
-每版最多 400 行，比较前统一为 LF。决策记录不含原文。 [查看输入](examples/fixture.json) · [核对结果](examples/decisions.json)
 
 ## 使用场景
 
@@ -32,7 +36,9 @@
 
 1. [下载并解压 ZIP](https://github.com/llwwx/DecisionPatchDesk/archive/refs/heads/main.zip)，在解压目录内双击 [index.html](index.html)。页面可独立离线运行，无需安装 Node.js、注册账号或启动服务器。
 2. 在 **Example A** 中对比 **All proposed** 与 **Selected edits**，仅勾选 **Accept edit 1** 并下载 `merged.txt`。粘贴两版新文本后点 **Compare revisions**，旧选择会清空。
-3. 用 **Open local JSON** 载入本地 JSON，也可展开 **Advanced JSON input** 修改输入。点击 **Analyze**，再用 **Download report** 保存 `report.json`。有可导出的结果时，点击 **Download artifact** 另存 `merged.txt`。
+3. 用 **Open JSON** 载入本地 JSON，也可展开 **Advanced JSON input** 修改输入。点击 **Analyze**，再用 **Download report** 保存 `report.json`。有可导出的结果时，点击 **Export text** 另存 `merged.txt`。
+
+**读图提示** · 每次只调整一处。用 Tab 定位到修改项，按空格切换取舍，焦点会留在当前修改上，方便对照合并稿。
 
 [示例 A](examples/fixture.json) · [示例 B](examples/variant.json) · [浏览器截图](assets/demo.png)
 
@@ -103,6 +109,8 @@ CRLF 会统一成 LF。工具只按行比较两版文本，合并后的语义需
 示例使用合成数据。浏览器打开的文件上限为 3,000,000 字节。输入在当前标签页内处理，导出的报告可能包含输入值。请使用唯一的 JSON 键和有限数值。编辑器使用 JavaScript 的 `JSON.parse`，重复键只保留最后一个值。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Node.js 22+ · 0BSD">
 
 [CI](.github/workflows/ci.yml) 覆盖 Linux、Windows、macOS 及 Node.js 22、24，无需安装第三方包。
 

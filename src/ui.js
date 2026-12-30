@@ -18,6 +18,7 @@ function clearResults(message, invalid = false) {
   last = null;
   for (const key of ["download", "artifact", "exportExtra"]) $(key).disabled = true;
   for (const el of [metrics, chart, output, $("diagnostic")]) el.replaceChildren();
+  $("overview").replaceChildren();
   $("resultBlock").hidden = true;
   state.textContent = message;
   state.className = invalid ? "status error" : "status";
@@ -36,6 +37,7 @@ function card(key, value) {
   }
   const node = document.createElement("div");
   node.className = "card";
+  if (!text.title) text.title = text.textContent;
   node.append(label, text);
   return node;
 }
@@ -51,6 +53,7 @@ function run() {
     chart.innerHTML = render(r);
     $("diagnostic").innerHTML = renderLog(extra);
     output.textContent = JSON.stringify(r, null, 2);
+    drawOverview(data, r, extra);
     $("resultBlock").hidden = false;
     pendingRaw = false;
     $("rawBefore").value = data.before;
@@ -62,8 +65,10 @@ function run() {
         );
         option.value = "selected";
         field.value = JSON.stringify(data, null, 2);
+        const selected = box.dataset.hunk;
         edited("Selection changed");
         run();
+        chart.querySelector('[data-hunk="' + selected + '"]')?.focus({ preventScroll: true });
       });
 
     last = { report: r, extra };
@@ -140,5 +145,45 @@ $("applyRaw").onclick = () => {
   setSample({ before: $("rawBefore").value, after: $("rawAfter").value, accepted: [] });
 };
 $("run").onclick = () => (pendingRaw ? $("applyRaw").click() : run());
+
+// Build the overview from the same analysis that drives the downloadable report.
+// Insert source values as text, even when a label happens to contain markup.
+function drawOverview(data, report, extra) {
+  const target = $("overview");
+  target.replaceChildren();
+  const { details, summary } = report;
+  function item(parent, tag, cls, text) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text !== undefined) el.textContent = String(text);
+    parent.append(el);
+    return el;
+  }
+  const heading = item(target, "div", "viewhead");
+  function caption(name, note) {
+    item(heading, "h3", "", name);
+    item(heading, "span", "viewnote", note);
+  }
+
+  const parts = extra.decisions;
+  caption("Edit map", parts.length > 12 ? "First 12 edits" : "Select a change to review");
+  const nav = item(target, "nav", "edits");
+  nav.setAttribute("aria-label", "Find an edit");
+  if (!parts.length) item(nav, "p", "helper", "The two texts match.");
+  for (const edit of parts.slice(0, 12)) {
+    const jump = item(nav, "button", edit.accepted ? "take" : "leave");
+    item(jump, "b", "", "Edit " + (edit.id + 1));
+    item(jump, "span", "", edit.accepted ? "Accepted" : "Original");
+    jump.addEventListener("click", () => {
+      const control = chart.querySelector('[data-hunk="' + edit.id + '"]');
+      if (control) {
+        control.focus({ preventScroll: true });
+        control.scrollIntoView({ block: "center" });
+      }
+    });
+  }
+}
+
+$("openFile").addEventListener("click", () => $("file").click());
 window.analyze = analyze;
 setSample(samples.fixture, "fixture");
